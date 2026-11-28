@@ -1,16 +1,18 @@
 import {memo, useEffect, useRef, useState} from 'react';
 import {resolveAssetUrl} from '../utils/papers';
+import {isHeroVideoFrameReady} from '../utils/videoPreload';
 
 let cachedVideoEl: HTMLVideoElement | null = null;
 let cachedVideoUrl = '';
 
-function getPersistentHeroVideo(videoUrl: string): HTMLVideoElement {
+function getPersistentHeroVideo(videoUrl: string, posterUrl: string): HTMLVideoElement {
   if (cachedVideoEl && cachedVideoUrl === videoUrl) {
     return cachedVideoEl;
   }
 
   const video = document.createElement('video');
   video.src = videoUrl;
+  video.poster = posterUrl;
   video.muted = true;
   video.defaultMuted = true;
   video.loop = true;
@@ -18,8 +20,11 @@ function getPersistentHeroVideo(videoUrl: string): HTMLVideoElement {
   video.autoplay = true;
   video.preload = 'auto';
   video.disablePictureInPicture = true;
+  video.setAttribute('preload', 'auto');
   video.setAttribute('playsinline', '');
   video.setAttribute('muted', '');
+  video.setAttribute('autoplay', '');
+  video.setAttribute('loop', '');
   video.setAttribute('controlsList', 'nodownload noplaybackrate noremoteplayback');
   video.setAttribute('aria-hidden', 'true');
   video.tabIndex = -1;
@@ -48,7 +53,7 @@ export const HeroVideoBackdrop = memo(function HeroVideoBackdrop() {
     return Boolean(
       cachedVideoEl &&
         cachedVideoUrl === heroVideoUrl &&
-        cachedVideoEl.readyState >= 2,
+        isHeroVideoFrameReady(cachedVideoEl.readyState),
     );
   });
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
@@ -78,14 +83,14 @@ export const HeroVideoBackdrop = memo(function HeroVideoBackdrop() {
       return;
     }
 
-    const video = getPersistentHeroVideo(heroVideoUrl);
+    const video = getPersistentHeroVideo(heroVideoUrl, heroPosterUrl);
 
     if (video.parentNode !== slot) {
       slot.appendChild(video);
     }
 
     const syncReady = () => {
-      if (video.readyState >= 2) {
+      if (isHeroVideoFrameReady(video.readyState)) {
         setVideoReady(true);
       }
     };
@@ -127,7 +132,7 @@ export const HeroVideoBackdrop = memo(function HeroVideoBackdrop() {
         slot.removeChild(video);
       }
     };
-  }, [heroVideoUrl, prefersReducedMotion, videoFailed]);
+  }, [heroPosterUrl, heroVideoUrl, prefersReducedMotion, videoFailed]);
 
   return (
     <>
@@ -143,7 +148,10 @@ export const HeroVideoBackdrop = memo(function HeroVideoBackdrop() {
           src={heroPosterUrl}
           alt=""
           aria-hidden="true"
+          data-testid="hero-portrait-backdrop"
+          loading="eager"
           decoding="async"
+          fetchPriority="high"
           referrerPolicy="no-referrer"
           onError={() => setPosterFailed(true)}
           className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-[center_12%]"

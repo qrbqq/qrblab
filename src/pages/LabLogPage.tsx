@@ -130,7 +130,7 @@ export function LabLogPage() {
           2. NARROWER FOCUSED CONTAINER + PROMINENT ENLARGED IDENTITY HEADER
           ========================================================================= */}
       <div className="mx-auto w-full max-w-3xl px-4 md:px-6">
-        <header className="relative pb-8">
+        <header className="relative pb-6">
           {/* Prominent Enlarged Profile Emblem Circle (w-28 h-28 md:w-32 md:h-32) */}
           <div className="relative z-10 -mt-14 inline-flex md:-mt-16">
             <FounderAvatar
@@ -195,65 +195,55 @@ export function LabLogPage() {
       </div>
 
       {/* =========================================================================
-          2. FOUNDER & EXECUTIVE LEADERSHIP MONOGRAPH SECTION (Directly Above Dispatches)
+          2. UNBOXED EXECUTIVE LEADERSHIP MONOGRAPH (Floating on #050505 + 1px Hairlines)
           ========================================================================= */}
-      <div className="mx-auto w-full max-w-3xl px-4 pt-8 pb-12 md:px-6">
+      <div className="mx-auto w-full max-w-3xl px-4 md:px-6">
         <ScrollReveal staggerIndex={1}>
-          <div className="flex flex-col gap-2">
-            <p className="font-eyebrow-mono text-[11px] font-medium tracking-[0.14em] text-[#707070]">
-              01 / LEADERSHIP &amp; ARCHITECTURE
-            </p>
-            <h2
-              className="font-display-bebas text-2xl font-bold tracking-[0.03em] text-[#F5F5F5] sm:text-3xl"
-              style={{textTransform: 'none'}}
-            >
-              FOUNDER, OWNER &amp; CHIEF EXECUTIVE OFFICER
-            </h2>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal staggerIndex={2} className="mt-6">
-          <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-12 sm:gap-8">
-            {/* Authoritative Studio Portrait Frame */}
-            <div className="w-full sm:col-span-5 md:col-span-4">
-              <div
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/[0.14] bg-[#0A0A0A] shadow-2xl"
-                style={{
-                  boxShadow:
-                    '0 16px 40px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.16)',
-                }}
-              >
+          <section
+            aria-label="Founder & Executive Leadership Monograph"
+            data-testid="executive-monograph-card"
+            className="border-t border-b border-white/[0.08] py-5 sm:py-6"
+          >
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
+              {/* Compact Executive Badge Studio Portrait Frame */}
+              <div className="relative h-40 w-32 shrink-0 overflow-hidden rounded-lg border border-white/[0.14] bg-[#0A0A0A] sm:h-44 sm:w-36">
                 <img
                   src={resolveAssetUrl('images/founder-executive.jpg', import.meta.env.BASE_URL)}
                   alt="Founder & Executive Leadership Portrait"
                   loading="eager"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
                   style={{
                     imageRendering: '-webkit-optimize-contrast',
+                    objectPosition: 'center top',
                     backfaceVisibility: 'hidden',
                   }}
                 />
               </div>
-            </div>
 
-            {/* Executive Manifesto & Professional Statement */}
-            <div className="flex flex-col justify-center sm:col-span-7 md:col-span-8">
-              <p className="font-body-prose text-sm leading-relaxed text-[var(--text-primary)]/90 sm:text-base sm:leading-relaxed">
-                Directing independent research at the intersection of high-bandwidth electro-mechanical actuation, deep perceptual models, and distributed autonomous systems. Dedicated to physical-in-the-loop validation, mathematical rigor, and verifiable engineering architectures.
-              </p>
+              {/* Compact Executive Title & Manifesto */}
+              <div className="flex min-w-0 flex-1 flex-col justify-center">
+                <p className="font-eyebrow-mono text-[10px] font-medium tracking-[0.14em] text-[#707070] sm:text-[11px]">
+                  01 / LEADERSHIP &amp; ARCHITECTURE
+                </p>
+                <h2
+                  className="font-display-bebas mt-1 text-xl font-bold tracking-[0.04em] text-[#F5F5F5] sm:text-2xl"
+                  style={{textTransform: 'none'}}
+                >
+                  FOUNDER, OWNER &amp; CHIEF EXECUTIVE OFFICER
+                </h2>
+                <p className="font-body-prose mt-2 text-xs leading-relaxed text-[var(--text-primary)]/90 sm:text-[13.5px] sm:leading-relaxed">
+                  Directing independent research at the intersection of high-bandwidth electro-mechanical actuation, deep perceptual models, and distributed autonomous systems. Dedicated to physical-in-the-loop validation, mathematical rigor, and verifiable engineering architectures.
+                </p>
+              </div>
             </div>
-          </div>
+          </section>
         </ScrollReveal>
-      </div>
 
-      {/* Full-Width Structural Hairline Divider separating Monograph from Dispatches */}
-      <div className="h-px w-full bg-white/[0.08]" />
-
-      {/* =========================================================================
-          3. BORDERLESS UNBOXED PROFILE FEED (All dispatches & connected threads)
-          ========================================================================= */}
-      <div className="mx-auto w-full max-w-3xl px-4 md:px-6">
-        <section aria-label={siteCopy.labLog.title} className="pt-10">
+        {/* =========================================================================
+            3. BORDERLESS UNBOXED PROFILE FEED (All dispatches & connected threads)
+            ========================================================================= */}
+        <section aria-label={siteCopy.labLog.title} className="pt-7">
           {threadedLogs.length === 0 ? (
             <ScrollReveal staggerIndex={2}>
               <EmptyStateCard

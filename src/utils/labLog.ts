@@ -164,6 +164,35 @@ export function resolveProfileIdentity(
   };
 }
 
+export interface ResolvedPlatformProfileIdentity {
+  displayName: string;
+  handle: string;
+  bio: string;
+  bannerText: string;
+  routePath: '/0101';
+  verifiedVariant: 'sky';
+}
+
+const DEFAULT_PLATFORM_BIO =
+  'Official platform architecture, engineering monographs & autonomous systems index for qrblab.';
+
+/**
+ * Resolves Profile 2 (0101 Organization / Platform Profile) identity settings.
+ */
+export function resolvePlatformProfileIdentity(
+  config: SiteConfig = siteConfig,
+): ResolvedPlatformProfileIdentity {
+  const p = config.platformProfile;
+  return {
+    displayName: p?.displayName?.trim() || '0101',
+    handle: p?.handle?.trim() || '@0101',
+    bio: p?.bio?.trim() || DEFAULT_PLATFORM_BIO,
+    bannerText: p?.bannerText?.trim() || '0101 · RESEARCH INFRASTRUCTURE',
+    routePath: '/0101',
+    verifiedVariant: 'sky',
+  };
+}
+
 export function formatLabLogTimestamp(isoTimestamp: string): string {
   const parsed = new Date(isoTimestamp);
   if (Number.isNaN(parsed.getTime())) {

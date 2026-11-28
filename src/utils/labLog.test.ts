@@ -14,6 +14,7 @@ import {
   isSafeExternalUrl,
   resolveLabLogImages,
   resolveLabLogVideo,
+  resolvePlatformProfileIdentity,
   resolveProfileIdentity,
   sanitizeExternalUrl,
   sortLabLogsDesc,
@@ -193,6 +194,12 @@ test('resolveProfileIdentity preserves exact casing and routes to /log', () => {
   assert.equal(primary.handle, '@QrB_01');
   assert.equal(primary.profileCoverVideo, 'images/founder-hero.mp4');
   assert.equal(primary.routePath, '/log');
+
+  const platform = resolvePlatformProfileIdentity(siteConfig);
+  assert.equal(platform.displayName, '0101');
+  assert.equal(platform.handle, '@0101');
+  assert.equal(platform.verifiedVariant, 'sky');
+  assert.equal(platform.routePath, '/0101');
 });
 
 test('formatLabLogTimestamp formats UTC ISO timestamps cleanly and preserves invalid input', () => {

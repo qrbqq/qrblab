@@ -1,12 +1,17 @@
 import {useEffect, useRef, useState, type CSSProperties} from 'react';
 import {Link} from 'react-router-dom';
 import {RotateCcw} from 'lucide-react';
+import {papers} from '../data/papers';
 import {siteConfig, siteCopy} from '../data/siteConfig';
 import {prefersReducedMotion} from '../hooks/useScrollReveal';
 import {useQScore} from '../hooks/useQScore';
-import {resolveProfileIdentity} from '../utils/labLog';
+import {
+  resolvePlatformProfileIdentity,
+  resolveProfileIdentity,
+} from '../utils/labLog';
 import {getAutoSortedSections} from '../utils/navigationRegistry';
 import {clearAllLocalData} from '../utils/ratings';
+import {PlatformEmblem} from './PlatformEmblem';
 import {VerifiedBadge} from './VerifiedBadge';
 
 interface SmartNavMenuProps {
@@ -95,6 +100,7 @@ export function SmartNavMenu({
   }
 
   const primaryProfile = resolveProfileIdentity(siteConfig);
+  const platformProfile = resolvePlatformProfileIdentity(siteConfig);
   const dynamicSections = getAutoSortedSections().filter(
     (section) => section.id !== 'lab-log',
   );
@@ -102,6 +108,8 @@ export function SmartNavMenu({
   const isHomeActive = activePathname === '/';
   const isProfile1Active =
     activePathname === '/log' || activePathname.startsWith('/log/');
+  const isProfile2Active =
+    activePathname === '/0101' || activePathname.startsWith('/0101/');
   const isAboutActive =
     activePathname === '/about' || activePathname.startsWith('/about/');
 
@@ -207,6 +215,59 @@ export function SmartNavMenu({
               style={{textTransform: 'none'}}
             >
               {qScore.label}
+            </span>
+          </Link>
+
+          {/* 3. Profile 2 Chip (0101 Platform Profile + Sky Blue Verified Seal) */}
+          <Link
+            to={platformProfile.routePath}
+            onClick={onClose}
+            aria-current={isProfile2Active ? 'page' : undefined}
+            data-active={isProfile2Active ? 'true' : 'false'}
+            data-testid="smart-menu-profile-2"
+            style={getChipDelayStyle(chipIndex++)}
+            className={`visionos-nav-chip ${chipMotionClass} group flex min-h-[52px] items-center justify-between gap-3 rounded-2xl px-4 py-3 text-xs active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+          >
+            <div className="flex min-w-0 items-center gap-2.5">
+              <PlatformEmblem
+                sizeClass="h-8 w-8"
+                textSizeClass="text-[9px]"
+                alt={platformProfile.displayName}
+              />
+              <div className="flex min-w-0 flex-col">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="whitespace-nowrap text-sm font-semibold tracking-tight text-white"
+                    style={{textTransform: 'none'}}
+                  >
+                    {platformProfile.displayName}
+                  </span>
+                  <span className="font-mono-tabular text-[11px] font-medium tabular-nums text-white/65">
+                    2
+                  </span>
+                  <VerifiedBadge
+                    variant="sky"
+                    size={16}
+                    label={`Verified ${platformProfile.displayName}`}
+                  />
+                </div>
+                <span
+                  className="truncate text-[11px] text-white/55"
+                  style={{textTransform: 'none'}}
+                >
+                  Profile 2 · {platformProfile.handle}
+                </span>
+              </div>
+            </div>
+            <span
+              className={`shrink-0 whitespace-nowrap font-mono-tabular text-[10px] tabular-nums tracking-wider ${
+                isProfile2Active
+                  ? 'font-semibold text-white/90'
+                  : 'text-white/65'
+              }`}
+              style={{textTransform: 'none'}}
+            >
+              {papers.length} {papers.length === 1 ? 'study' : 'studies'}
             </span>
           </Link>
 

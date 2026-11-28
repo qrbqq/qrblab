@@ -15,6 +15,7 @@ import {HomePage} from './pages/HomePage';
 import {LabLogPage} from './pages/LabLogPage';
 import {NotFoundPage} from './pages/NotFoundPage';
 import {PaperDetailPage} from './pages/PaperDetailPage';
+import {PlatformProfilePage} from './pages/PlatformProfilePage';
 import {QrbLabPage} from './pages/QrbLabPage';
 import {findPaperBySlug, getLocalizedText} from './utils/papers';
 import {
@@ -47,6 +48,9 @@ function getDocumentTitleForPath(pathname: string): string {
   }
   if (pathname === '/log') {
     return 'Lab Log — 0101';
+  }
+  if (pathname === '/0101') {
+    return '0101 (@0101) — Platform Profile';
   }
   if (pathname === '/about') {
     return 'About — 0101';
@@ -194,6 +198,7 @@ function AppShell() {
             <Route path="/qrb-lab" element={<QrbLabPage />} />
             <Route path="/qrb-lab/:slug" element={<PaperDetailPage />} />
             <Route path="/log" element={<LabLogPage />} />
+            <Route path="/0101" element={<PlatformProfilePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/research" element={<Navigate to="/qrb-lab" replace />} />
             <Route path="/research/:slug" element={<LegacyPaperRedirect />} />

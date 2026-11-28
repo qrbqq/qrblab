@@ -7,6 +7,7 @@ import {Link, useLocation} from 'react-router-dom';
 import {Search, User} from 'lucide-react';
 import {siteCopy} from '../data/siteConfig';
 import {LiveSearchOverlay} from './LiveSearchOverlay';
+import {QrbBrushLogo} from './QrbBrushLogo';
 import {SmartNavMenu} from './SmartNavMenu';
 import {Toast, type ToastMessage} from './Toast';
 import {hasIntroPlayedInMemory} from '../utils/particleIntro';
@@ -19,6 +20,7 @@ interface NavbarProps {
 export function Navbar({activePathname}: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [logoHovered, setLogoHovered] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const timerRef = useRef<number | null>(null);
   const location = useLocation();
@@ -108,24 +110,44 @@ export function Navbar({activePathname}: NavbarProps) {
         }}
         className="fixed top-4 left-4 sm:top-5 sm:left-6 z-40 flex items-center gap-3 sm:gap-4 transition-opacity duration-300"
       >
-        {/* Crisp Geometric 0101 Brand Mark (Navigates to /) */}
+        {/* Crisp Geometric 0101 Brand Mark <-> Legacy White Brush QRB Hover Morph (CLS = 0) */}
         <Link
           to="/"
+          data-testid="navbar-brand-link"
+          data-hovered={logoHovered ? 'true' : 'false'}
+          onMouseEnter={() => setLogoHovered(true)}
+          onMouseLeave={() => setLogoHovered(false)}
           onClick={() => {
             setMenuOpen(false);
             setSearchOpen(false);
           }}
           aria-label="0101 Home"
-          className="inline-flex items-center whitespace-nowrap py-1 transition-opacity hover:opacity-90 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
+          className="relative inline-grid h-8 w-[64px] sm:w-[70px] shrink-0 place-items-center justify-items-start py-1 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
         >
           <span
-            className="text-lg sm:text-xl font-bold text-[#FFFFFF] leading-none select-none tracking-[0.06em] tabular-nums"
+            data-testid="navbar-brand-0101"
+            className={`col-start-1 row-start-1 text-lg sm:text-xl font-bold text-[#FFFFFF] leading-none select-none tracking-[0.06em] tabular-nums transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              logoHovered
+                ? 'pointer-events-none scale-95 opacity-0'
+                : 'scale-100 opacity-100'
+            }`}
             style={{
               fontFamily: 'var(--font-oxanium)',
               fontVariantNumeric: 'tabular-nums',
             }}
           >
             0101
+          </span>
+          <span
+            data-testid="navbar-brand-qrb"
+            aria-hidden="true"
+            className={`col-start-1 row-start-1 inline-flex items-center transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              logoHovered
+                ? 'scale-100 opacity-100'
+                : 'pointer-events-none scale-95 opacity-0'
+            }`}
+          >
+            <QrbBrushLogo className="h-[22px] w-auto sm:h-[24px]" />
           </span>
         </Link>
 

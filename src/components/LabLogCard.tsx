@@ -14,6 +14,7 @@ import {
 } from '../utils/labLog';
 import {resolveAssetUrl} from '../utils/papers';
 import {FounderAvatar} from './FounderAvatar';
+import {SmartDispatchVideo} from './SmartDispatchVideo';
 import {VerifiedBadge} from './VerifiedBadge';
 
 interface LabLogCardProps {
@@ -315,14 +316,10 @@ export function LabLogCard({
         {resolvedVideoUrl ? (
           <div className="mt-3.5 w-fit max-w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#0A0A0A]">
             {!videoFailed ? (
-              <video
+              <SmartDispatchVideo
                 src={resolvedVideoUrl}
-                controls
-                playsInline
-                preload="metadata"
-                aria-label={caption || 'Dispatch video'}
+                ariaLabel={caption || 'Dispatch video'}
                 onError={() => setVideoFailed(true)}
-                className="block w-auto max-w-full h-auto max-h-[70vh] md:max-h-[580px]"
               />
             ) : (
               <div className="flex h-32 min-w-[240px] max-w-full items-center justify-center gap-2 p-4 text-xs text-[var(--text-secondary)]">
