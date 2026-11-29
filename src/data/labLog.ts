@@ -16,6 +16,11 @@ export interface LabLogEntry {
 
 export const labLogs: LabLogEntry[] = [
   {
+    id: 'log-20261129-175624',
+    timestamp: '2026-11-29T15:56:24Z',
+    caption: "تقنية MCP تشبه منفذ USB للذكاء الاصطناعي، تربط أي نموذج بأي أداة بسهولة. وبدأت تظهر أدوات مبنية عليها، مثل أداة هندسة عكسية مشهورة على منصة GitHub. والنماذج الحالية قوية جدًا أصلًا، ومع التوجيه الصحيح والأدوات المناسبة تتضاعف قوتها. الساحة مفتوحة، وبصراحة بدأت أخاف.",
+  },
+  {
     id: 'log-20261128-144246',
     timestamp: '2026-11-28T12:42:46Z',
     caption: "And where do you think the space industry might be headed?",
