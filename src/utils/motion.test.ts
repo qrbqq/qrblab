@@ -7,7 +7,6 @@ import {
   MOTION_STAGGER,
   MOTION_TOKENS,
 } from './motion';
-import {ROUTE_ENTER_MS, ROUTE_EXIT_MS} from './routeTransition';
 import {
   SCROLL_REVEAL_MAX_STAGGER_MS,
   SCROLL_REVEAL_STAGGER_MS,
@@ -25,9 +24,7 @@ describe('Centralized motion tokens', () => {
     assert.equal(MOTION_TOKENS.distances, MOTION_DISTANCES);
   });
 
-  it('synchronizes routeTransition and scrollReveal constants to central motion system', () => {
-    assert.equal(ROUTE_EXIT_MS, MOTION_DURATIONS.routeExit);
-    assert.equal(ROUTE_ENTER_MS, MOTION_DURATIONS.routeEnter);
+  it('synchronizes scrollReveal constants to central motion system', () => {
     assert.equal(SCROLL_REVEAL_STAGGER_MS, MOTION_STAGGER.stepMs);
     assert.equal(SCROLL_REVEAL_MAX_STAGGER_MS, MOTION_STAGGER.maxMs);
   });

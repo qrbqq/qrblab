@@ -8,7 +8,6 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
-import {ChevronDown, ChevronUp} from 'lucide-react';
 import {prefersReducedMotion} from '../hooks/useScrollReveal';
 import {KineticHeadline} from './KineticHeadline';
 import {
@@ -989,20 +988,27 @@ export const StatementCard = memo(function StatementCard({
       canvasEl?.removeEventListener('webglcontextlost', handleContextLost);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
+        rafId = null;
       }
       if (failsafeTimer !== null) {
         window.clearTimeout(failsafeTimer);
+        failsafeTimer = null;
       }
       if (gl) {
         for (const buf of buffers) {
           gl.deleteBuffer(buf);
         }
+        buffers.length = 0;
         if (vao) {
           gl.deleteVertexArray(vao);
+          vao = null;
         }
         if (program) {
           gl.deleteProgram(program);
+          program = null;
         }
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        gl = null;
       }
     };
   }, [sequenceRunning, title]);
@@ -1368,11 +1374,22 @@ export const StatementCard = memo(function StatementCard({
             className="statement-phase-reveal glass-surface-subtle inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 self-start whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] sm:self-auto"
           >
             <span>{statementExpanded ? collapseLabel : readFullLabel}</span>
-            {statementExpanded ? (
-              <ChevronUp className="h-3.5 w-3.5" strokeWidth={1.75} />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.75} />
-            )}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                statementExpanded ? 'rotate-180' : ''
+              }`}
+            >
+              <path
+                d="M4 6L8 10L12 6"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         </div>
 

@@ -761,20 +761,27 @@ export const HeroParticleIntro = memo(function HeroParticleIntro({
       window.removeEventListener('pointermove', handlePointerMove);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
+        rafId = null;
       }
       if (failsafeTimer !== null) {
         window.clearTimeout(failsafeTimer);
+        failsafeTimer = null;
       }
       if (gl) {
         for (const buf of buffers) {
           gl.deleteBuffer(buf);
         }
+        buffers.length = 0;
         if (vao) {
           gl.deleteVertexArray(vao);
+          vao = null;
         }
         if (program) {
           gl.deleteProgram(program);
+          program = null;
         }
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        gl = null;
       }
       // If user navigated away mid-intro after it visibly started, avoid replaying on SPA return
       if (startTimestamp !== null && performance.now() - startTimestamp > 800) {
@@ -795,7 +802,7 @@ export const HeroParticleIntro = memo(function HeroParticleIntro({
       {/* Deep-Space Void Backdrop Harmonized Over Hero Video */}
       <div
         ref={backdropRef}
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,#06080c_0%,#000000_72%)] transition-opacity duration-200 ease-out"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,#0a0a0a_0%,#000000_72%)] transition-opacity duration-200 ease-out"
       />
       {/* Pure GPU WebGL2 Particle Canvas */}
       <canvas

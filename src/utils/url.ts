@@ -70,10 +70,10 @@ export function isValidEmailAddress(rawEmail: string | undefined): boolean {
 }
 
 /**
- * Sanitizes asset and document paths (PDFs, thumbnails, avatars, preview screenshots).
+ * Sanitizes asset paths (images, icons, and video media).
  * Strictly permits:
  *   - Safe external `http:` or `https:` URLs
- *   - Safe relative local paths (e.g. "papers/doc.pdf", "./favicon.svg", "/images/founder-portrait.png")
+ *   - Safe relative local paths (e.g. "images/founder-hero.mp4", "./favicon.svg", "/images/founder-portrait.png")
  * Explicitly blocks:
  *   - `javascript:`, `data:`, `vbscript:`, `blob:`, `file:` schemes
  *   - Protocol-relative `//host` URLs and path traversal (`..` segments)
@@ -120,3 +120,8 @@ export function sanitizeSafeUrl(
   const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
   return `${cleanBase}${cleanPath}`;
 }
+
+export function resolveAssetUrl(relativePath: string, baseUrl = './'): string {
+  return sanitizeSafeUrl(relativePath, baseUrl);
+}
+

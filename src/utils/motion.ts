@@ -3,8 +3,6 @@ export const MOTION_DURATIONS = {
   fast: 200,
   base: 320,
   reveal: 520,
-  routeExit: 135,
-  routeEnter: 200,
 } as const;
 
 export const MOTION_EASINGS = {
@@ -19,9 +17,6 @@ export const MOTION_STAGGER = {
 
 export const MOTION_DISTANCES = {
   revealY: 14,
-  routeExitY: -6,
-  routeEnterY: 8,
-  cardHoverY: -2,
 } as const;
 
 export const MOTION_TOKENS = {
