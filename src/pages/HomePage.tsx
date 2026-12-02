@@ -34,22 +34,29 @@ export function HomePage() {
     setIntroState(next);
   }, []);
 
-  const {statement} = siteConfig;
-  const allParagraphs = statement.paragraphs;
+  // تأمين البيانات: إذا كانت statement غير موجودة، سنستخدم كائناً فارغاً بدلاً من الانهيار
+  const statement = siteConfig.statement || {
+    title: '',
+    paragraphs: [],
+    purposeParagraphIndex: 0,
+    readFullLabel: '',
+    collapseLabel: ''
+  };
+  
+  const allParagraphs = statement.paragraphs || [];
   const openingParagraph = allParagraphs[0] ?? '';
-  const purposeIndex = statement.purposeParagraphIndex;
+  const purposeIndex = statement.purposeParagraphIndex ?? 0;
   const middleParagraphs = allParagraphs.slice(1, purposeIndex);
   const purposeParagraph = allParagraphs[purposeIndex] ?? '';
   const closingParagraphs = allParagraphs.slice(purposeIndex + 1);
 
   return (
     <div className="relative w-full overflow-x-clip">
-      {/* Full-Bleed Top Ambient Visual Showcase + Pure GPU WebGL2 Particle Intro */}
       <section
         id="overview"
         aria-label={siteConfig.brandMark}
         data-intro-active={String(introState.active)}
-        data-intro-stage={introState.stage}
+        data-intro-stage={String(introState.stage)}
         className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-[var(--bg-canvas)]"
       >
         <HeroVideoBackdrop introActive={introState.active} />
@@ -59,7 +66,6 @@ export function HomePage() {
           onStateChange={handleIntroStateChange}
         />
 
-        {/* Minimal Unbuttoned Top-Left 0101 Identity Mark */}
         <span
           aria-hidden={introState.heroReveal < 0.25}
           style={{
@@ -73,7 +79,6 @@ export function HomePage() {
           {siteConfig.brandMark}
         </span>
 
-        {/* Subtle Architectural Registration Marks */}
         <span
           aria-hidden="true"
           style={{opacity: introState.heroReveal}}
@@ -89,7 +94,6 @@ export function HomePage() {
           +
         </span>
 
-        {/* Uncluttered Lower-Start Editorial Personal Identity Lockup (Zero Nav/CTA Buttons) */}
         <div
           style={{
             opacity: introState.heroReveal,
@@ -116,12 +120,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Architectural Discipline Marquee Strip */}
       <ArchitecturalMarquee />
 
-      {/* Continuous Personal Identity Flow */}
       <div className="w-full">
-        {/* 1. Personal Statement & Philosophy */}
         <StatementCard
           title={statement.title}
           openingParagraph={openingParagraph}
@@ -132,10 +133,8 @@ export function HomePage() {
           collapseLabel={statement.collapseLabel}
         />
 
-        {/* 2. Engineering Philosophy & Four Technical Domain Pillars */}
         <EditorialMethodologySection id="philosophy" />
 
-        {/* 3. Official Social Channels (Exact Order) */}
         <ConnectChannelsSection />
       </div>
     </div>
